@@ -1,0 +1,23 @@
+#!name=一嗨租车去广告与游记净化（试用版）
+#!desc=针对已抓取的开屏/品牌宣传候选接口及游记列表进行精确拦截。基于一嗨 iOS 7.4.41 抓包，需实机验证；游记内容页也可能受影响。请保持 Block_HTTPDNS 关闭。仅处理开屏可改用 ehi-splash.plugin。
+#!author=magical-messi10
+#!homepage=https://github.com/magical-messi10/loonrules/blob/main/docs/ehi.md
+#!system=iOS,iPadOS
+#!tag=去广告,一嗨租车,试用
+#!date=2026-09-30
+
+# v0.1.0：基于 2026-09-30 的抓包。
+# 已验证 URL 匹配范围，尚未进行手机端效果验证。
+# 响应的 Result 字段为业务层加密数据，采用 URL 拦截，不伪造响应结构。
+# 每条规则仅匹配一个完整路径；不拦截整个 app.1hai.cn 或图片域名。
+
+[Rewrite]
+# 开屏/品牌宣传候选接口：需验证是否覆盖截图中的开屏广告。
+(?i)^https:\/\/app\.1hai\.cn\/HomeNew\/AppBrandPublicityWithType\/?(?:\?|$) reject
+
+# 游记/资讯列表候选接口。使用相同接口的列表页面也会被拦截。
+(?i)^https:\/\/app\.1hai\.cn\/News\/List\/?(?:\?|$) reject
+(?i)^https:\/\/app\.1hai\.cn\/ScenicSpot\/Travel\/List\/?(?:\?|$) reject
+
+[MitM]
+hostname = app.1hai.cn
